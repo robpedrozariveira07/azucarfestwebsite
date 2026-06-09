@@ -1,0 +1,12 @@
+# Video pesado — subir a YouTube y usar Opción B en index.html
+banner.mp4
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp

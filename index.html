@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azúcar Fest 2026 · 31 Jul – 2 Ago · CDMX</title>
+<meta name="description" content="AzúcarFest 2026 — El festival de Timba y Casino más vibrante de México. 31 de julio al 2 de agosto, Ciudad de México. Talleres, sociales, artistas internacionales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --red: #E01414;
+    --red-dark: #8B0000;
+    --red-glow: #CC1212;
+    --gold: #FFC107;
+    --gold-light: #FFD740;
+    --gold-dark: #E6A000;
+    --white: #FFFFFF;
+    --black: #000000;
+    --bg: #070707;
+    --surface: #0D0D0D;
+    --surface2: #111111;
+    --text-muted: #888888;
+    --star-color: rgba(200,20,20,0.55);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ===== STAR PATTERN ===== */
+  .star-bg {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cpolygon points='45,6 54,34 83,34 60,52 69,80 45,63 21,80 30,52 7,34 36,34' fill='rgba(200,20,20,0.28)'/%3E%3C/svg%3E");
+    background-size: 90px 90px;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(10,5,5,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(204,18,18,0.25);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+  }
+  .nav-logo span:first-child { color: var(--white); }
+  .nav-logo span:nth-child(2) { color: var(--gold); }
+  .nav-logo span:last-child { color: var(--red); }
+  .nav-links {
+    display: flex; gap: 1.5rem; list-style: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .nav-links a {
+    color: var(--text-muted); transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: var(--red);
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.45rem 1.2rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #a80e0e; }
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { width: 24px; height: 2px; background: white; border-radius: 2px; transition: all 0.3s; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 60%, rgba(140,0,0,0.55) 0%, rgba(60,0,0,0.35) 35%, #000 70%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 80px 2rem 4rem;
+    text-align: center;
+  }
+  /* VIDEO DE FONDO — dos opciones:
+     1. YouTube (recomendado para GitHub): activa el bloque #yt-bg abajo
+     2. Archivo local: usa la etiqueta <video> con banner.mp4               */
+  #hero-video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    z-index: 0; opacity: 0.45;
+  }
+  #yt-bg {
+    position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px);
+    z-index: 0; opacity: 0.45; pointer-events: none; overflow: hidden;
+  }
+  #yt-bg iframe {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 100vw; height: 56.25vw; min-height: 100%; min-width: 177.78vh;
+    border: none;
+  }
+  #hero .video-overlay {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(10,5,5,0.55) 0%,
+      rgba(10,5,5,0.25) 40%,
+      rgba(10,5,5,0.65) 80%,
+      rgba(10,5,5,1) 100%
+    );
+  }
+  #hero .star-overlay {
+    position: absolute; inset: 0; pointer-events: none; z-index: 2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpolygon points='50,7 60,38 92,38 67,58 77,89 50,70 23,89 33,58 8,38 40,38' fill='rgba(180,10,10,0.22)'/%3E%3C/svg%3E");
+    background-size: 100px 100px;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 200px;
+    background: linear-gradient(to top, var(--bg), transparent);
+    pointer-events: none; z-index: 3;
+  }
+  .hero-content { position: relative; z-index: 4; max-width: 800px; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(204,18,18,0.15);
+    border: 1px solid rgba(204,18,18,0.4);
+    color: var(--gold-light);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+    padding: 0.35rem 1rem; border-radius: 20px; margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    line-height: 0.9;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title .azucar {
+    font-size: clamp(5rem, 18vw, 12rem);
+    color: var(--white);
+    display: block;
+    letter-spacing: 6px;
+    text-shadow: 0 0 60px rgba(255,255,255,0.08), 3px 3px 0 rgba(0,0,0,0.8);
+  }
+  .hero-title .fest {
+    font-size: clamp(5rem, 18vw, 12rem);
+    color: var(--gold);
+    display: block;
+    letter-spacing: 16px;
+    text-shadow: 0 0 40px rgba(255,193,7,0.4), 3px 3px 0 rgba(0,0,0,0.8);
+  }
+  .hero-title .year {
+    font-size: clamp(5rem, 16vw, 11rem);
+    color: var(--red);
+    display: block;
+    letter-spacing: 10px;
+    text-shadow: 0 0 50px rgba(224,20,20,0.6), 3px 3px 0 rgba(0,0,0,0.8);
+  }
+  .hero-dates {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    color: var(--white);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin: 1rem 0 0.2rem;
+  }
+  .hero-location {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: var(--gold);
+    letter-spacing: 10px;
+    text-shadow: 0 0 30px rgba(255,193,7,0.35);
+  }
+  .hero-desc {
+    max-width: 580px; margin: 1.5rem auto;
+    color: rgba(255,255,255,0.75); font-size: 1rem; line-height: 1.7;
+  }
+  .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+  .btn-primary {
+    background: var(--red);
+    color: white; font-family: 'Oswald', sans-serif;
+    font-size: 1rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; padding: 0.85rem 2.2rem;
+    border-radius: 4px; border: none; cursor: pointer;
+    transition: all 0.2s; display: inline-block;
+    box-shadow: 0 4px 20px rgba(204,18,18,0.35);
+  }
+  .btn-primary:hover { background: #a80e0e; transform: translateY(-2px); box-shadow: 0 6px 25px rgba(204,18,18,0.5); }
+  .btn-outline {
+    background: transparent;
+    color: var(--gold-light); font-family: 'Oswald', sans-serif;
+    font-size: 1rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; padding: 0.85rem 2.2rem;
+    border-radius: 4px; border: 2px solid var(--gold);
+    cursor: pointer; transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { background: rgba(212,160,23,0.1); transform: translateY(-2px); }
+
+  /* ===== COUNTDOWN ===== */
+  .countdown-bar {
+    background: linear-gradient(135deg, rgba(204,18,18,0.12), rgba(212,160,23,0.08));
+    border: 1px solid rgba(204,18,18,0.2);
+    border-radius: 12px; padding: 1.5rem 2rem; margin-top: 2.5rem;
+    display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+  }
+  .countdown-item { text-align: center; min-width: 70px; }
+  .countdown-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem; color: var(--red); line-height: 1;
+    text-shadow: 0 0 20px rgba(204,18,18,0.5);
+  }
+  .countdown-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.65rem; letter-spacing: 2px; color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .countdown-sep { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: var(--red); align-self: center; opacity: 0.4; }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 5rem 2rem; }
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-tag {
+    display: inline-block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--red); margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    letter-spacing: 3px; color: var(--white); line-height: 1;
+  }
+  .section-title span { color: var(--gold); }
+  .section-line {
+    width: 60px; height: 3px;
+    background: linear-gradient(to right, var(--red), var(--gold));
+    margin: 1rem auto 0; border-radius: 2px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* ===== ABOUT ===== */
+  #sobre {
+    background: linear-gradient(180deg, #000 0%, #0D0D0D 100%);
+    border-top: 1px solid rgba(224,20,20,0.15);
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto;
+  }
+  .about-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: 2px;
+    color: var(--white); margin-bottom: 1rem; line-height: 1;
+  }
+  .about-text h2 span { color: var(--gold); }
+  .about-text p { color: rgba(255,255,255,0.75); margin-bottom: 1rem; font-size: 1.05rem; }
+  .about-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem;
+  }
+  .stat-card {
+    background: rgba(204,18,18,0.08);
+    border: 1px solid rgba(204,18,18,0.2);
+    border-radius: 8px; padding: 1.2rem; text-align: center;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: var(--gold);
+  }
+  .stat-desc { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+  .about-visual {
+    position: relative;
+    background: radial-gradient(ellipse at 50% 50%, rgba(140,0,0,0.35) 0%, #000 70%);
+    border-radius: 16px; overflow: hidden; aspect-ratio: 4/5;
+    border: 1px solid rgba(224,20,20,0.25);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 60px rgba(0,0,0,0.8);
+  }
+  .about-visual-inner {
+    padding: 2rem; text-align: center;
+  }
+  .about-visual-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem; line-height: 0.9; color: white;
+    text-shadow: 0 0 30px rgba(255,255,255,0.1);
+    letter-spacing: 4px;
+  }
+  .about-visual-title span { color: var(--gold); display: block; font-size: 6.5rem; text-shadow: 0 0 30px rgba(255,193,7,0.35); letter-spacing: 8px; }
+  .about-visual-dates {
+    font-family: 'Oswald', sans-serif; font-size: 1.1rem;
+    letter-spacing: 3px; color: white; margin-top: 1rem;
+  }
+  .about-visual-loc {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem;
+    color: var(--gold); letter-spacing: 4px;
+  }
+  .star-deco {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 70 70'%3E%3Cpolygon points='35,5 42,26 65,26 47,40 54,62 35,48 16,62 23,40 5,26 28,26' fill='rgba(200,20,20,0.3)'/%3E%3C/svg%3E");
+    background-size: 70px 70px; opacity: 0.8;
+  }
+
+  /* ===== ARTISTS ===== */
+  #artistas {
+    background: #000;
+    border-top: 1px solid rgba(255,193,7,0.1);
+  }
+  .artists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem; max-width: 1200px; margin: 0 auto;
+  }
+  .artist-card {
+    background: var(--surface);
+    border: 1px solid rgba(204,18,18,0.15);
+    border-radius: 12px; overflow: hidden;
+    transition: all 0.3s; cursor: pointer;
+    position: relative;
+  }
+  .artist-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212,160,23,0.4);
+    box-shadow: 0 12px 40px rgba(204,18,18,0.2);
+  }
+  .artist-img {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #2a0808, #1a0505);
+    display: flex; align-items: flex-end; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .artist-img-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #3a0a0a 0%, #1a0505 50%, #120303 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .artist-img-placeholder svg { width: 80px; height: 80px; opacity: 0.2; }
+  .artist-img img {
+    width: 100%; height: 100%; object-fit: cover; object-position: top center;
+    display: block;
+  }
+  .artist-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    padding: 2rem 1rem 1rem;
+  }
+  .artist-name {
+    font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 600;
+    text-align: center; color: white;
+  }
+  .artist-badge {
+    display: inline-block; margin-top: 0.3rem;
+    background: rgba(212,160,23,0.2); border: 1px solid rgba(212,160,23,0.4);
+    color: var(--gold-light); font-size: 0.65rem;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 0.2rem 0.6rem; border-radius: 20px;
+    font-family: 'Oswald', sans-serif;
+  }
+  .artist-content { padding: 1rem; }
+
+  /* ===== PROGRAMA / TABS ===== */
+  #programa {
+    background: linear-gradient(180deg, #080808 0%, #0D0D0D 100%);
+    border-top: 1px solid rgba(224,20,20,0.15);
+  }
+  .tabs {
+    display: flex; gap: 0; max-width: 900px; margin: 0 auto 2rem;
+    background: rgba(0,0,0,0.3); border-radius: 8px; overflow: hidden;
+    border: 1px solid rgba(204,18,18,0.2);
+  }
+  .tab-btn {
+    flex: 1; padding: 1rem; background: transparent;
+    border: none; color: var(--text-muted); cursor: pointer;
+    font-family: 'Oswald', sans-serif; font-size: 0.9rem;
+    letter-spacing: 1px; text-transform: uppercase;
+    transition: all 0.2s; border-right: 1px solid rgba(204,18,18,0.15);
+  }
+  .tab-btn:last-child { border-right: none; }
+  .tab-btn.active {
+    background: var(--red); color: white;
+    box-shadow: inset 0 -3px 0 rgba(255,255,255,0.2);
+  }
+  .tab-btn:hover:not(.active) { background: rgba(204,18,18,0.1); color: white; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .schedule-table { width: 100%; max-width: 1100px; margin: 0 auto; border-collapse: collapse; }
+  .schedule-table th {
+    background: var(--red); color: white;
+    font-family: 'Oswald', sans-serif; font-size: 0.85rem;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.85rem 1rem; text-align: center;
+  }
+  .schedule-table th:first-child { border-radius: 8px 0 0 0; }
+  .schedule-table th:last-child { border-radius: 0 8px 0 0; }
+  .schedule-table td {
+    padding: 0.75rem 1rem; text-align: center;
+    border: 1px solid rgba(255,255,255,0.06);
+    vertical-align: top; font-size: 0.88rem;
+  }
+  .schedule-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .schedule-table tr:hover td { background: rgba(204,18,18,0.05); }
+  .time-cell {
+    background: rgba(204,18,18,0.1) !important;
+    color: var(--gold-light);
+    font-family: 'Oswald', sans-serif; font-weight: 600;
+    font-size: 0.9rem; letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .class-instructor { font-family: 'Oswald', sans-serif; font-weight: 600; color: white; font-size: 0.9rem; }
+  .class-name { color: var(--gold-light); font-size: 0.82rem; margin: 0.1rem 0; }
+  .class-level {
+    display: inline-block; margin-top: 0.25rem;
+    font-size: 0.68rem; letter-spacing: 1px; text-transform: uppercase;
+    padding: 0.15rem 0.5rem; border-radius: 20px;
+    font-family: 'Oswald', sans-serif;
+  }
+  .level-basico { background: rgba(46,160,67,0.15); color: #4ade80; border: 1px solid rgba(74,222,128,0.2); }
+  .level-intermedio { background: rgba(212,160,23,0.15); color: var(--gold-light); border: 1px solid rgba(212,160,23,0.2); }
+  .level-avanzado { background: rgba(204,18,18,0.15); color: #ff6b6b; border: 1px solid rgba(204,18,18,0.2); }
+  .level-multinivel { background: rgba(120,80,200,0.15); color: #c084fc; border: 1px solid rgba(192,132,252,0.2); }
+  .live-badge {
+    display: inline-block; margin-left: 4px;
+    background: rgba(204,18,18,0.2); color: #ff6b6b;
+    font-size: 0.6rem; letter-spacing: 1px; text-transform: uppercase;
+    padding: 0.1rem 0.4rem; border-radius: 3px;
+    font-family: 'Oswald', sans-serif; border: 1px solid rgba(204,18,18,0.3);
+  }
+  .empty-cell { color: var(--text-muted); font-size: 0.75rem; }
+
+  /* ===== SOCIALES ===== */
+  #sociales {
+    background: #000;
+    border-top: 1px solid rgba(255,193,7,0.08);
+  }
+  .sociales-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1000px; margin: 0 auto;
+  }
+  .social-card {
+    background: var(--surface);
+    border: 1px solid rgba(204,18,18,0.2);
+    border-radius: 16px; overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .social-card:hover { transform: translateY(-4px); }
+  .social-card-header {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    padding: 1.5rem; position: relative; overflow: hidden;
+  }
+  .social-card-header .star-overlay {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55' height='55' viewBox='0 0 55 55'%3E%3Cpolygon points='27,4 33,20 50,20 37,30 43,47 27,37 11,47 17,30 4,20 21,20' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E");
+    background-size: 55px 55px;
+  }
+  .social-tag {
+    font-family: 'Oswald', sans-serif; font-size: 0.7rem;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,0.7); position: relative; z-index: 1;
+  }
+  .social-day {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; color: white; letter-spacing: 2px;
+    line-height: 1; position: relative; z-index: 1;
+  }
+  .social-date {
+    font-family: 'Oswald', sans-serif; font-size: 1.1rem;
+    color: var(--gold-light); letter-spacing: 1px; position: relative; z-index: 1;
+  }
+  .social-card-body { padding: 1.5rem; }
+  .social-info { display: flex; flex-direction: column; gap: 0.75rem; }
+  .social-row { display: flex; align-items: flex-start; gap: 0.75rem; }
+  .social-icon {
+    width: 28px; height: 28px; border-radius: 6px;
+    background: rgba(204,18,18,0.1); border: 1px solid rgba(204,18,18,0.2);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .social-icon svg { width: 14px; height: 14px; fill: var(--red); }
+  .social-row-text strong { font-family: 'Oswald', sans-serif; font-size: 0.9rem; color: white; }
+  .social-row-text span { display: block; font-size: 0.82rem; color: var(--text-muted); }
+  .social-prices { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06); }
+  .price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+  .price-label { font-size: 0.85rem; color: var(--text-muted); }
+  .price-value { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--gold); }
+  .price-note { font-size: 0.75rem; color: var(--red); font-style: italic; }
+  .social-included { margin-top: 0.75rem; font-size: 0.78rem; color: rgba(255,255,255,0.5); font-style: italic; }
+  .btn-social {
+    display: block; width: 100%; margin-top: 1.25rem;
+    background: var(--red); color: white; text-align: center;
+    font-family: 'Oswald', sans-serif; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.75rem; border-radius: 6px; border: none; cursor: pointer;
+    transition: all 0.2s; font-size: 0.9rem;
+  }
+  .btn-social:hover { background: #a80e0e; }
+
+  /* ===== BOLETOS ===== */
+  #boletos {
+    background: radial-gradient(ellipse at 50% 50%, rgba(140,0,0,0.18) 0%, #000 65%);
+    border-top: 1px solid rgba(224,20,20,0.2);
+  }
+  .passes-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem; max-width: 1000px; margin: 0 auto;
+  }
+  .pass-card {
+    background: var(--surface2);
+    border: 1px solid rgba(204,18,18,0.2);
+    border-radius: 16px; overflow: hidden;
+    position: relative; transition: all 0.3s;
+  }
+  .pass-card:hover {
+    border-color: rgba(212,160,23,0.5);
+    box-shadow: 0 12px 50px rgba(204,18,18,0.2);
+    transform: translateY(-4px);
+  }
+  .pass-card.featured {
+    border-color: var(--gold);
+    box-shadow: 0 0 30px rgba(212,160,23,0.15);
+  }
+  .featured-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--gold); color: black;
+    font-family: 'Oswald', sans-serif; font-size: 0.65rem;
+    font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 0.3rem 0.8rem; border-radius: 20px;
+  }
+  .pass-header {
+    background: linear-gradient(135deg, rgba(204,18,18,0.15), rgba(212,160,23,0.05));
+    padding: 2rem; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .pass-type {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+    letter-spacing: 3px; color: var(--white);
+  }
+  .pass-type span { color: var(--gold); }
+  .pass-preventa {
+    margin-top: 1rem;
+    background: rgba(204,18,18,0.1); border: 1px solid rgba(204,18,18,0.2);
+    border-radius: 8px; padding: 0.75rem;
+  }
+  .preventa-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.7rem;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--red);
+  }
+  .preventa-price {
+    font-family: 'Bebas Neue', sans-serif; font-size: 3rem;
+    color: var(--gold-light); line-height: 1;
+  }
+  .preventa-price sup { font-size: 1.5rem; vertical-align: super; }
+  .preventa-until { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem; }
+  .final-price { margin-top: 0.5rem; font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+  .final-price strong { color: rgba(255,255,255,0.75); }
+  .pass-body { padding: 1.5rem; }
+  .pass-features { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .pass-features li {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.9rem; color: rgba(255,255,255,0.8);
+  }
+  .pass-features li::before {
+    content: '✓'; width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(46,160,67,0.15); color: #4ade80;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: bold; flex-shrink: 0;
+    border: 1px solid rgba(74,222,128,0.2);
+  }
+  .pass-deposit {
+    background: rgba(212,160,23,0.06); border: 1px solid rgba(212,160,23,0.15);
+    border-radius: 8px; padding: 0.75rem; margin-bottom: 1rem;
+    font-size: 0.82rem; color: rgba(255,255,255,0.6); text-align: center;
+  }
+  .pass-deposit strong { color: var(--gold-light); }
+  .btn-buy {
+    display: block; width: 100%; text-align: center;
+    background: var(--red); color: white;
+    font-family: 'Oswald', sans-serif; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 1rem; border-radius: 8px; border: none; cursor: pointer;
+    transition: all 0.2s; font-size: 1rem;
+    box-shadow: 0 4px 20px rgba(204,18,18,0.3);
+  }
+  .btn-buy:hover { background: #a80e0e; transform: translateY(-1px); }
+  .btn-buy.gold { background: var(--gold); color: black; box-shadow: 0 4px 20px rgba(212,160,23,0.3); }
+  .btn-buy.gold:hover { background: var(--gold-light); }
+  .pass-note {
+    text-align: center; margin-top: 2rem; font-size: 0.85rem;
+    color: var(--text-muted); max-width: 600px; margin-left: auto; margin-right: auto;
+  }
+  .pass-note strong { color: white; }
+
+  /* ===== UBICACIONES ===== */
+  #ubicaciones {
+    background: #000;
+    border-top: 1px solid rgba(255,193,7,0.08);
+  }
+  .venues-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+  .venue-card {
+    background: var(--surface);
+    border: 1px solid rgba(204,18,18,0.15);
+    border-radius: 12px; overflow: hidden; transition: all 0.3s;
+  }
+  .venue-card:hover { border-color: rgba(212,160,23,0.3); transform: translateY(-3px); }
+  .venue-map {
+    height: 180px; background: linear-gradient(135deg, #1a0505, #0a0a0a);
+    display: flex; align-items: center; justify-content: center; position: relative;
+    overflow: hidden;
+  }
+  .venue-map-inner {
+    text-align: center; z-index: 1;
+  }
+  .venue-map-icon { font-size: 3rem; }
+  .venue-map-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.75rem;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.5rem;
+  }
+  .venue-map a {
+    display: inline-block; margin-top: 0.5rem;
+    background: var(--red); color: white;
+    font-family: 'Oswald', sans-serif; font-size: 0.75rem;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 0.35rem 1rem; border-radius: 4px;
+    transition: background 0.2s;
+  }
+  .venue-map a:hover { background: #a80e0e; }
+  .venue-info { padding: 1.25rem; }
+  .venue-name {
+    font-family: 'Oswald', sans-serif; font-size: 1.1rem; font-weight: 600; color: white;
+  }
+  .venue-event {
+    font-size: 0.8rem; color: var(--gold-light); margin: 0.25rem 0;
+    font-family: 'Oswald', sans-serif; letter-spacing: 0.5px;
+  }
+  .venue-address { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.5; }
+  .venue-time {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    margin-top: 0.5rem;
+    background: rgba(204,18,18,0.1); border: 1px solid rgba(204,18,18,0.2);
+    color: var(--red); font-family: 'Oswald', sans-serif;
+    font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase;
+    padding: 0.25rem 0.6rem; border-radius: 4px;
+  }
+
+  /* ===== QR SECTION ===== */
+  #qr {
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(204,18,18,0.08) 100%);
+    text-align: center;
+  }
+  .qr-container {
+    max-width: 500px; margin: 0 auto;
+  }
+  .qr-box {
+    background: white; display: inline-block; padding: 20px;
+    border-radius: 12px; margin: 2rem auto;
+    box-shadow: 0 0 40px rgba(204,18,18,0.2);
+  }
+  #qrcode { display: flex; justify-content: center; }
+  .qr-desc { color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.7; }
+  .qr-url {
+    display: inline-block; margin-top: 1rem;
+    background: rgba(204,18,18,0.1); border: 1px solid rgba(204,18,18,0.2);
+    color: var(--gold-light); font-family: 'Oswald', sans-serif; font-size: 0.9rem;
+    padding: 0.4rem 1rem; border-radius: 4px; letter-spacing: 1px;
+  }
+
+  /* ===== CONTACT ===== */
+  #contacto {
+    background: linear-gradient(180deg, #0D0D0D 0%, #050505 100%);
+    border-top: 1px solid rgba(224,20,20,0.15);
+  }
+  .contact-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem; max-width: 900px; margin: 0 auto;
+  }
+  .contact-card {
+    background: var(--bg); border: 1px solid rgba(204,18,18,0.15);
+    border-radius: 12px; padding: 1.5rem; text-align: center;
+    transition: all 0.3s;
+  }
+  .contact-card:hover { border-color: rgba(212,160,23,0.3); transform: translateY(-3px); }
+  .contact-icon {
+    width: 50px; height: 50px; border-radius: 12px;
+    background: rgba(204,18,18,0.1); border: 1px solid rgba(204,18,18,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem; font-size: 1.5rem;
+  }
+  .contact-type {
+    font-family: 'Oswald', sans-serif; font-size: 0.7rem;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.3rem;
+  }
+  .contact-value {
+    font-family: 'Oswald', sans-serif; font-size: 1rem; color: var(--white); font-weight: 500;
+  }
+  .contact-value a { color: inherit; transition: color 0.2s; }
+  .contact-value a:hover { color: var(--gold-light); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #000;
+    border-top: 2px solid rgba(224,20,20,0.3);
+    padding: 2.5rem 2rem; text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; letter-spacing: 4px; margin-bottom: 0.5rem;
+  }
+  .footer-logo span:nth-child(2) { color: var(--gold); }
+  .footer-logo span:last-child { color: var(--red); }
+  .footer-tagline { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .footer-social {
+    display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.5rem;
+  }
+  .social-btn {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; color: white; font-size: 1rem;
+    text-decoration: none;
+  }
+  .social-btn:hover { background: var(--red); border-color: var(--red); transform: translateY(-2px); }
+  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+
+  /* ===== MOBILE MENU ===== */
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(10,5,5,0.98); backdrop-filter: blur(20px);
+    flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem;
+    letter-spacing: 4px; color: white; transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-close {
+    position: absolute; top: 1.5rem; right: 2rem;
+    font-size: 2rem; cursor: pointer; color: white;
+    background: none; border: none;
+  }
+
+  /* ===== FADE IN ===== */
+  .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== TABLE SCROLL WRAPPER ===== */
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+    /* subtle shadow shows the table is scrollable */
+  }
+  .table-scroll::-webkit-scrollbar { height: 4px; }
+  .table-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+  .table-scroll::-webkit-scrollbar-thumb { background: rgba(204,18,18,0.4); border-radius: 4px; }
+
+  /* ===== DESIGN UPGRADE: GLASSMORPHISM & EFFECTS ===== */
+  .pass-card {
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.07);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .pass-card.featured {
+    border-color: rgba(255,193,7,0.5);
+    box-shadow: 0 0 0 1px rgba(255,193,7,0.12), 0 12px 50px rgba(255,193,7,0.1), 0 4px 60px rgba(224,20,20,0.15);
+  }
+  .artist-card {
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+  .artist-card:hover {
+    box-shadow: 0 16px 48px rgba(224,20,20,0.3), 0 0 0 1px rgba(255,193,7,0.35);
+  }
+  .social-card {
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.07);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .venue-card {
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.03);
+  }
+  .contact-card {
+    background: rgba(6,6,6,0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  /* Upgrade countdown bar */
+  .countdown-bar {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(224,20,20,0.25);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04), 0 0 40px rgba(224,20,20,0.08);
+  }
+  /* Upgrade nav */
+  nav {
+    background: rgba(0,0,0,0.96);
+    border-bottom: 1px solid rgba(224,20,20,0.2);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.8);
+  }
+  /* Upgrade about stats */
+  .stat-card {
+    background: rgba(224,20,20,0.06);
+    border: 1px solid rgba(255,255,255,0.07);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s;
+  }
+  .stat-card:hover {
+    background: rgba(224,20,20,0.1);
+    border-color: rgba(255,193,7,0.3);
+    transform: translateY(-2px);
+  }
+  /* Upgrade section line */
+  .section-line {
+    width: 100px; height: 2px;
+    background: linear-gradient(to right, transparent, var(--red), var(--gold), transparent);
+  }
+  /* Upgrade hero badge */
+  .hero-badge {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(224,20,20,0.4);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 20px rgba(224,20,20,0.12);
+  }
+  /* Upgrade hero buttons */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--red), #a80e0e);
+    box-shadow: 0 4px 30px rgba(224,20,20,0.45), inset 0 1px 0 rgba(255,255,255,0.15);
+    font-size: 1.05rem;
+    letter-spacing: 3px;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #f01818, var(--red));
+    box-shadow: 0 8px 40px rgba(224,20,20,0.6), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .btn-outline {
+    font-size: 1.05rem;
+    letter-spacing: 3px;
+  }
+  /* Upgrade pass header gradient */
+  .pass-header {
+    background: linear-gradient(135deg, rgba(224,20,20,0.1), rgba(255,193,7,0.03), rgba(0,0,0,0.4));
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  /* Better mobile menu */
+  .mobile-menu {
+    background: rgba(0,0,0,0.99);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+  /* Section tag color update */
+  .section-tag { color: var(--gold); letter-spacing: 4px; }
+  /* Improve social card header */
+  .social-card-header {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    box-shadow: 0 4px 20px rgba(224,20,20,0.3);
+  }
+  /* Countdown number update */
+  .countdown-num { color: var(--gold); text-shadow: 0 0 30px rgba(255,193,7,0.4); }
+  .countdown-sep { color: var(--red); }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-visual { display: none; }
+    .sociales-grid { grid-template-columns: 1fr; }
+    .schedule-table { font-size: 0.75rem; min-width: 520px; }
+    .schedule-table td, .schedule-table th { padding: 0.5rem 0.4rem; }
+    section { padding: 3rem 1rem; }
+    .hero-title .azucar, .hero-title .fest { font-size: clamp(3.5rem, 20vw, 7rem); }
+    .hero-title .year { font-size: clamp(3rem, 18vw, 6rem); }
+    .about-stats { grid-template-columns: repeat(3,1fr); }
+    .tabs { flex-direction: column; }
+    .tab-btn { border-right: none; border-bottom: 1px solid rgba(204,18,18,0.15); }
+    .venues-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: repeat(2, 1fr); }
+    nav { padding: 0 1rem; }
+  }
+  @media (max-width: 480px) {
+    .passes-grid { grid-template-columns: 1fr; }
+    .artists-grid { grid-template-columns: repeat(2, 1fr); }
+    .countdown-bar { gap: 0.75rem; padding: 1rem; }
+    .countdown-num { font-size: 2.2rem; }
+    .countdown-sep { font-size: 2rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: repeat(2, 1fr); }
+    .hero-desc { font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span>AZÚCAR</span><span>FEST</span><span>2026</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#artistas">Artistas</a></li>
+    <li><a href="#programa">Programa</a></li>
+    <li><a href="#sociales">Sociales</a></li>
+    <li><a href="#ubicaciones">Sedes</a></li>
+  </ul>
+  <a href="#boletos" class="nav-cta">🎟 Boletos</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#sobre" onclick="closeMobile()">Sobre</a>
+  <a href="#artistas" onclick="closeMobile()">Artistas</a>
+  <a href="#programa" onclick="closeMobile()">Programa</a>
+  <a href="#sociales" onclick="closeMobile()">Sociales</a>
+  <a href="#boletos" onclick="closeMobile()">Boletos</a>
+  <a href="#ubicaciones" onclick="closeMobile()">Sedes</a>
+  <a href="#contacto" onclick="closeMobile()">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+
+  <!-- OPCIÓN A: Video local (funciona abriendo el HTML directo en tu compu) -->
+  <video id="hero-video" autoplay muted loop playsinline>
+    <source src="banner.mp4" type="video/mp4">
+  </video>
+
+  <!-- OPCIÓN B: YouTube como fondo (recomendado cuando lo publiques en Netlify/GitHub)
+       1. Sube el video a YouTube como "No listado"
+       2. Copia el ID del video (la parte después de ?v= en la URL)
+       3. Reemplaza TU_VIDEO_ID_AQUI con ese ID
+       4. Comenta el bloque <video> de arriba y descomenta este div
+
+  <div id="yt-bg">
+    <iframe src="https://www.youtube.com/embed/TU_VIDEO_ID_AQUI?autoplay=1&mute=1&loop=1&playlist=TU_VIDEO_ID_AQUI&controls=0&showinfo=0&rel=0&modestbranding=1"
+      allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
+  -->
+
+  <div class="video-overlay"></div>
+  <div class="star-overlay"></div>
+  <!-- Atmospheric glow rings like the poster -->
+  <div style="position:absolute;inset:0;z-index:1;pointer-events:none;
+    background: radial-gradient(ellipse 80% 60% at 50% 70%, rgba(180,0,0,0.22) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 30% at 50% 50%, rgba(80,0,0,0.15) 0%, transparent 60%);"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⭐ Festival Internacional de Timba & Casino ⭐</div>
+    <h1 class="hero-title">
+      <span class="azucar">AZÚCAR</span>
+      <span class="fest">FEST</span>
+      <span class="year">2026</span>
+    </h1>
+    <p class="hero-dates">31 de Julio — 2 de Agosto</p>
+    <p class="hero-location">CDMX</p>
+    <p class="hero-desc">
+      Tres días donde la comunidad casinera de México se reúne a bailar, aprender y disfrutar.
+      Talleres con artistas internacionales, exhibiciones y sociales que no se pueden replicar en ningún otro evento.
+    </p>
+    <div class="hero-buttons">
+      <a href="#boletos" class="btn-primary">Comprar Boletos</a>
+      <a href="#programa" class="btn-outline">Ver Programa</a>
+    </div>
+    <div class="countdown-bar">
+      <div class="countdown-item">
+        <div class="countdown-num" id="days">--</div>
+        <div class="countdown-label">Días</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-item">
+        <div class="countdown-num" id="hours">--</div>
+        <div class="countdown-label">Horas</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-item">
+        <div class="countdown-num" id="minutes">--</div>
+        <div class="countdown-label">Min</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-item">
+        <div class="countdown-num" id="seconds">--</div>
+        <div class="countdown-label">Seg</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="about-grid container">
+    <div class="about-text fade-in">
+      <h2>El Festival Que <span>Mueve México</span></h2>
+      <p>AzúcarFest 2026 reunirá nuevamente a las academias que están marcando el ritmo de la comunidad casinera en México. Este 31 de julio, 1 y 2 de agosto en la Ciudad de México, viviremos tres días de talleres, exhibiciones y sociales donde lo más importante es la energía que se crea cuando la comunidad realmente se reúne a bailar.</p>
+      <p>Las ediciones pasadas nos confirmaron algo: cuando diferentes academias comparten el mismo espacio con la misma pasión, sucede algo que no se puede replicar en ningún otro evento. Artistas internacionales, música en vivo y una comunidad que late al mismo ritmo.</p>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-desc">Días de festival</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-desc">Salones simultáneos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">30+</div>
+          <div class="stat-desc">Talleres</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">20+</div>
+          <div class="stat-desc">Artistas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-desc">Noches de social</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">🔴</div>
+          <div class="stat-desc">Música en vivo</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual fade-in">
+      <div class="star-deco"></div>
+      <div class="about-visual-inner">
+        <div class="about-visual-title">
+          AZÚCAR<span>FEST</span>2026
+        </div>
+        <div class="about-visual-dates">31 JUL · 1 · 2 AGO</div>
+        <div class="about-visual-loc">CDMX</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTISTAS -->
+<section id="artistas">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-tag">★ Artistas Internacionales ★</p>
+      <h2 class="section-title">NUESTROS <span>ARTISTAS</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="artists-grid">
+
+      <div class="artist-card fade-in">
+        <div class="artist-img">
+          <img src="elpapi.png" alt="El Papi" loading="lazy">
+          <div class="artist-overlay">
+            <div class="artist-name">"El Papi"</div>
+            <div style="text-align:center"><span class="artist-badge">Timba · Folklórico</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="artist-card fade-in">
+        <div class="artist-img">
+          <img src="yoannis-anita.png" alt="Yoannis Tamayo y Anita Jiménez" loading="lazy">
+          <div class="artist-overlay">
+            <div class="artist-name">Yoannis Tamayo &amp; Anita Jiménez</div>
+            <div style="text-align:center"><span class="artist-badge">Timba · Footwork</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="artist-card fade-in">
+        <div class="artist-img">
+          <img src="adonis-royma.png" alt="Adonis Santiago y Royma Román" loading="lazy">
+          <div class="artist-overlay">
+            <div class="artist-name">Adonis Santiago &amp; Royma Román</div>
+            <div style="text-align:center"><span class="artist-badge">Casino · Batallas</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="artist-card fade-in">
+        <div class="artist-img">
+          <img src="zaine.png" alt="Zainé Rosabal" loading="lazy">
+          <div class="artist-overlay">
+            <div class="artist-name">Zainé Rosabal</div>
+            <div style="text-align:center"><span class="artist-badge">Afro · Reparto · Folklórico</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="artist-card fade-in">
+        <div class="artist-img">
+          <img src="anaylen.png" alt="Anaylen Bernal" loading="lazy">
+          <div class="artist-overlay">
+            <div class="artist-name">Anaylen Bernal</div>
+            <div style="text-align:center"><span class="artist-badge">Folklórico · Son Cubano</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="artist-card fade-in">
+        <div class="artist-img">
+          <img src="yunier.png" alt="Yunier Lebren" loading="lazy">
+          <div class="artist-overlay">
+            <div class="artist-name">Yunier Lebren</div>
+            <div style="text-align:center"><span class="artist-badge">Percusión · Música en Vivo</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="artist-card fade-in">
+        <div class="artist-img">
+          <img src="ivan.png" alt="Iván Valdespino" loading="lazy">
+          <div class="artist-overlay">
+            <div class="artist-name">Iván Valdespino</div>
+            <div style="text-align:center"><span class="artist-badge">Folklórico · Casino</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="artist-card fade-in">
+        <div class="artist-img">
+          <div class="artist-img-placeholder">
+            <svg viewBox="0 0 80 80" fill="none"><circle cx="30" cy="28" r="12" fill="white"/><circle cx="50" cy="28" r="12" fill="white"/><ellipse cx="40" cy="63" rx="26" ry="14" fill="white"/></svg>
+          </div>
+          <div class="artist-overlay">
+            <div class="artist-name">Gerardo &amp; Madian</div>
+            <div style="text-align:center"><span class="artist-badge">Bachata · Partnerwork</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="artist-card fade-in">
+        <div class="artist-img">
+          <div class="artist-img-placeholder">
+            <svg viewBox="0 0 80 80" fill="none"><circle cx="30" cy="28" r="12" fill="white"/><circle cx="50" cy="28" r="12" fill="white"/><ellipse cx="40" cy="63" rx="26" ry="14" fill="white"/></svg>
+          </div>
+          <div class="artist-overlay">
+            <div class="artist-name">Carlos &amp; Maite</div>
+            <div style="text-align:center"><span class="artist-badge">Bachata · Batallas</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="artist-card fade-in">
+        <div class="artist-img">
+          <div class="artist-img-placeholder">
+            <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="28" r="16" fill="white"/><ellipse cx="40" cy="65" rx="24" ry="16" fill="white"/></svg>
+          </div>
+          <div class="artist-overlay">
+            <div class="artist-name">Daniel Ruíz</div>
+            <div style="text-align:center"><span class="artist-badge">Casino · Nudos Locos</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="artist-card fade-in">
+        <div class="artist-img">
+          <div class="artist-img-placeholder">
+            <svg viewBox="0 0 80 80" fill="none"><circle cx="30" cy="28" r="12" fill="white"/><circle cx="50" cy="28" r="12" fill="white"/><ellipse cx="40" cy="63" rx="26" ry="14" fill="white"/></svg>
+          </div>
+          <div class="artist-overlay">
+            <div class="artist-name">Mike &amp; Olga</div>
+            <div style="text-align:center"><span class="artist-badge">Casino · Desplazamientos</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="artist-card fade-in">
+        <div class="artist-img">
+          <div class="artist-img-placeholder">
+            <svg viewBox="0 0 80 80" fill="none"><circle cx="30" cy="28" r="12" fill="white"/><circle cx="50" cy="28" r="12" fill="white"/><ellipse cx="40" cy="63" rx="26" ry="14" fill="white"/></svg>
+          </div>
+          <div class="artist-overlay">
+            <div class="artist-name">Yunnier &amp; Anaylen</div>
+            <div style="text-align:center"><span class="artist-badge">Son Cubano · Rumba</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMA -->
+<section id="programa">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-tag">★ 3 Salones Simultáneos ★</p>
+      <h2 class="section-title">PROGRAMA DE <span>TALLERES</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="tabs fade-in">
+      <button class="tab-btn active" onclick="showTab('viernes')">Vie 31 Jul</button>
+      <button class="tab-btn" onclick="showTab('sabado')">Sáb 1 Ago</button>
+      <button class="tab-btn" onclick="showTab('domingo')">Dom 2 Ago</button>
+    </div>
+
+    <!-- VIERNES -->
+    <div id="tab-viernes" class="tab-panel active fade-in">
+      <div class="table-scroll">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th>Horario</th>
+            <th>Salón 1</th>
+            <th>Salón 2</th>
+            <th>Salón 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time-cell">18:00–19:00</td>
+            <td><div class="class-instructor">TIMBA CASINO</div><div class="class-name">Rueda de Casino</div><span class="class-level level-multinivel">Multinivel</span></td>
+            <td><div class="class-instructor">SERGIO UNDA</div><div class="class-name">Figuras de Casino en Pareja</div><span class="class-level level-basico">Básico</span></td>
+            <td class="empty-cell">—</td>
+          </tr>
+          <tr>
+            <td class="time-cell">19:00–20:00</td>
+            <td><div class="class-instructor">ZAINÉ</div><div class="class-name">Afro Contemporáneo (Técnica Cubana)</div><span class="class-level level-intermedio">Intermedio</span></td>
+            <td><div class="class-instructor">PAPI</div><div class="class-name">Arará</div><span class="class-level level-intermedio">Intermedio</span></td>
+            <td><div class="class-instructor">DANIEL RUÍZ</div><div class="class-name">Nudos Locos</div><span class="class-level level-intermedio">Intermedio</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">20:00–21:00</td>
+            <td><div class="class-instructor">ADONIS Y ROYMA</div><div class="class-name">Timba en Pareja</div><span class="class-level level-avanzado">Interm-Avanzado</span></td>
+            <td><div class="class-instructor">YUNNIER Y ANAYLEN</div><div class="class-name">Son Cubano</div><span class="class-level level-basico">Básico</span></td>
+            <td><div class="class-instructor">ETSON OROZCO</div><div class="class-name">Reparto</div><span class="class-level level-basico">Básico-Intermedio</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">21:00–22:00</td>
+            <td><div class="class-instructor">YOANNIS Y ANITA</div><div class="class-name">Footwork Musicalidad</div><span class="class-level level-avanzado">Interm-Avanzado</span></td>
+            <td><div class="class-instructor">YUNNIER Y ANAYLEN</div><div class="class-name">Rumba Guaguancó</div><span class="class-level level-basico">Básico</span></td>
+            <td><div class="class-instructor">LA TEAM BA</div><div class="class-name">Timba Dueto</div><span class="class-level level-basico">Básico-Intermedio</span></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <!-- SÁBADO -->
+    <div id="tab-sabado" class="tab-panel fade-in">
+      <div class="table-scroll">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th>Horario</th>
+            <th>Salón 1</th>
+            <th>Salón 2</th>
+            <th>Salón 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time-cell">10:00–11:00</td>
+            <td><div class="class-instructor">ZAINÉ</div><div class="class-name">Reparto</div><span class="class-level level-intermedio">Intermedio</span></td>
+            <td><div class="class-instructor">YUNIER</div><div class="class-name">Abakuá</div><span class="class-level level-intermedio">Intermedio</span></td>
+            <td><div class="class-instructor">ALINNE</div><div class="class-name">Bachata Footwork</div><span class="class-level level-intermedio">Intermedio</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">11:00–12:00</td>
+            <td><div class="class-instructor">ANAYLEN</div><div class="class-name">Yemayá <span class="live-badge">🎵 Live</span></div><span class="class-level level-basico">Básico-Intermedio</span></td>
+            <td><div class="class-instructor">IVÁN VALDESPINO</div><div class="class-name">Ochosi <span class="live-badge">🎵 Live</span></div><span class="class-level level-intermedio">Intermedio</span></td>
+            <td><div class="class-instructor">GERARDO Y MADIAN</div><div class="class-name">Técnica de Giro Bachata</div><span class="class-level level-intermedio">Intermedio</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">12:00–13:00</td>
+            <td><div class="class-instructor">IVÁN VALDESPINO</div><div class="class-name">Palo <span class="live-badge">🎵 Live</span></div><span class="class-level level-avanzado">Avanzado</span></td>
+            <td><div class="class-instructor">ANAYLEN</div><div class="class-name">Makuta <span class="live-badge">🎵 Live</span></div><span class="class-level level-basico">Básico</span></td>
+            <td><div class="class-instructor">GERARDO Y MADIAN</div><div class="class-name">Partnerwork Bachata</div><span class="class-level level-intermedio">Intermedio</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">13:00–14:00</td>
+            <td><div class="class-instructor">ADONIS Y ROYMA</div><div class="class-name">Batallas</div><span class="class-level level-avanzado">Interm-Avanzado</span></td>
+            <td><div class="class-instructor">PAPI</div><div class="class-name">Shangó <span class="live-badge">🎵 Live</span></div><span class="class-level level-basico">Básico</span></td>
+            <td><div class="class-instructor">MADIAN</div><div class="class-name">Bachata Ladies</div><span class="class-level level-intermedio">Intermedio</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">14:00–15:00</td>
+            <td><div class="class-instructor">ADONIS Y ROYMA</div><div class="class-name">Timba con Rumba</div><span class="class-level level-avanzado">Interm-Avanzado</span></td>
+            <td><div class="class-instructor">YOANNIS Y ANITA</div><div class="class-name">Son Cubano</div><span class="class-level level-avanzado">Interm-Avanzado</span></td>
+            <td><div class="class-instructor">CARLOS Y MAITE</div><div class="class-name">Partnerwork Bachata</div><span class="class-level level-intermedio">Intermedio</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">15:00–16:00</td>
+            <td><div class="class-instructor">YOANNIS Y ANITA</div><div class="class-name">Timba con Afro</div><span class="class-level level-avanzado">Interm-Avanzado</span></td>
+            <td><div class="class-instructor">IBEYIS</div><div class="class-name">Timba en Pareja</div><span class="class-level level-intermedio">Intermedio</span></td>
+            <td><div class="class-instructor">CARLOS Y MAITE</div><div class="class-name">Batallas Bachata</div><span class="class-level level-intermedio">Intermedio</span></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <!-- DOMINGO -->
+    <div id="tab-domingo" class="tab-panel fade-in">
+      <div class="table-scroll">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th>Horario</th>
+            <th>Salón 1</th>
+            <th>Salón 2</th>
+            <th>Salón 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time-cell">10:00–11:00</td>
+            <td><div class="class-instructor">IVÁN VALDESPINO</div><div class="class-name">Franco Haitiano</div><span class="class-level level-intermedio">Intermedio</span></td>
+            <td><div class="class-instructor">MIKE Y OLGA</div><div class="class-name">Casino Desplazamientos</div><span class="class-level level-intermedio">Intermedio</span></td>
+            <td><div class="class-instructor">ALEX SÁNCHEZ</div><div class="class-name">Pasos Sueltos</div><span class="class-level level-intermedio">Intermedio</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">11:00–12:00</td>
+            <td><div class="class-instructor">ANITA Y FER</div><div class="class-name">Footwork Musicalidad <span class="live-badge">🎵 Live</span></div><span class="class-level level-intermedio">Intermedio</span></td>
+            <td><div class="class-instructor">MIGUEL DÍAZ</div><div class="class-name">Rueda Timbasónica</div><span class="class-level level-intermedio">Intermedio</span></td>
+            <td><div class="class-instructor">8Y</div><div class="class-name">Timba con Reggaeton</div><span class="class-level level-basico">Básico</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">12:00–13:00</td>
+            <td><div class="class-instructor">ROYMA</div><div class="class-name">Lady Style</div><span class="class-level level-intermedio">Intermedio</span></td>
+            <td><div class="class-instructor">ADONIS</div><div class="class-name">Columbia</div><span class="class-level level-intermedio">Intermedio</span></td>
+            <td><div class="class-instructor">REINIER FERNÁNDEZ</div><div class="class-name">Casino y Pasos Sueltos</div><span class="class-level level-intermedio">Intermedio</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">13:00–14:00</td>
+            <td><div class="class-instructor">YOANNIS Y ANITA</div><div class="class-name">Improvisación</div><span class="class-level level-intermedio">Intermedio</span></td>
+            <td><div class="class-instructor">LESLIE VÁZQUEZ</div><div class="class-name">Lady Style</div><span class="class-level level-basico">Básico</span></td>
+            <td><div class="class-instructor">VIJAY</div><div class="class-name">Man Style</div><span class="class-level level-basico">Básico</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">14:00–15:00</td>
+            <td><div class="class-instructor">YOANNIS Y ANITA</div><div class="class-name">Tamayo Movement <span class="live-badge">🎵 Live</span></div><span class="class-level level-intermedio">Intermedio</span></td>
+            <td class="empty-cell">—</td>
+            <td class="empty-cell">—</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIALES -->
+<section id="sociales">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-tag">★ DJ's · Shows · Artistas Internacionales ★</p>
+      <h2 class="section-title">NOCHES <span>SOCIALES</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="sociales-grid">
+      <!-- SÁBADO SOCIAL -->
+      <div class="social-card fade-in">
+        <div class="social-card-header">
+          <div class="star-overlay"></div>
+          <div class="social-tag">Social Noche</div>
+          <div class="social-day">SÁBADO</div>
+          <div class="social-date">1 de Agosto 2026</div>
+        </div>
+        <div class="social-card-body">
+          <div class="social-info">
+            <div class="social-row">
+              <div class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div>
+              <div class="social-row-text">
+                <strong>DJ's, artistas internacionales, shows y mucho más...</strong>
+              </div>
+            </div>
+            <div class="social-row">
+              <div class="social-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+              <div class="social-row-text">
+                <strong>20:00 hrs.</strong>
+                <span>Puertas abren</span>
+              </div>
+            </div>
+            <div class="social-row">
+              <div class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+              <div class="social-row-text">
+                <strong>CSR STRM</strong>
+                <span>Serapio Rendón 118, San Rafael, Cuauhtémoc, 06470 CDMX</span>
+              </div>
+            </div>
+          </div>
+          <div class="social-prices">
+            <div class="price-row">
+              <span class="price-label">Preventa</span>
+              <span class="price-value">$250</span>
+            </div>
+            <div class="price-row">
+              <span class="price-label">Día del evento</span>
+              <span class="price-value" style="font-size:1.3rem;color:var(--text-muted)">$350</span>
+            </div>
+            <div class="price-note">⚠ Cupo Limitado</div>
+          </div>
+          <div class="social-included">* Incluido para Dancer Pass y Full Pass</div>
+          <a href="https://wa.me/5215566077277?text=Hola!%20Quiero%20comprar%20un%20boleto%20para%20el%20Social%20del%20S%C3%A1bado%201%20de%20agosto%20-%20Az%C3%BAcarFest%202026" target="_blank" class="btn-social">Comprar Boleto — $250</a>
+        </div>
+      </div>
+
+      <!-- DOMINGO SOCIAL -->
+      <div class="social-card fade-in">
+        <div class="social-card-header" style="background: linear-gradient(135deg, #8B6000, #5a3d00);">
+          <div class="star-overlay"></div>
+          <div class="social-tag">Social Noche</div>
+          <div class="social-day">DOMINGO</div>
+          <div class="social-date">2 de Agosto 2026</div>
+        </div>
+        <div class="social-card-body">
+          <div class="social-info">
+            <div class="social-row">
+              <div class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div>
+              <div class="social-row-text">
+                <strong>DJ's, artistas internacionales, shows y mucho más...</strong>
+              </div>
+            </div>
+            <div class="social-row">
+              <div class="social-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+              <div class="social-row-text">
+                <strong>18:00 hrs.</strong>
+                <span>Puertas abren</span>
+              </div>
+            </div>
+            <div class="social-row">
+              <div class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+              <div class="social-row-text">
+                <strong>Mambo Café Insurgentes</strong>
+                <span>Av. de los Insurgentes Sur 644, Col. Del Valle Centro, CDMX</span>
+              </div>
+            </div>
+          </div>
+          <div class="social-prices">
+            <div class="price-row">
+              <span class="price-label">Preventa</span>
+              <span class="price-value" style="color:var(--gold)">$250</span>
+            </div>
+            <div class="price-row">
+              <span class="price-label">Día del evento</span>
+              <span class="price-value" style="font-size:1.3rem;color:var(--text-muted)">$350</span>
+            </div>
+            <div class="price-note">⚠ Cupo Limitado</div>
+          </div>
+          <div class="social-included">* Incluido para Dancer Pass y Full Pass</div>
+          <a href="https://wa.me/5215566077277?text=Hola!%20Quiero%20comprar%20un%20boleto%20para%20el%20Social%20del%20Domingo%202%20de%20agosto%20-%20Az%C3%BAcarFest%202026" target="_blank" class="btn-social" style="background:var(--gold);color:black;">Comprar Boleto — $250</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOLETOS -->
+<section id="boletos">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-tag">★ Preventa Disponible ★</p>
+      <h2 class="section-title">PASES Y <span>BOLETOS</span></h2>
+      <div class="section-line"></div>
+      <p style="margin-top:1rem;color:var(--text-muted);font-size:0.9rem">Aparta tu lugar con $1,000 · Liquida antes del 15 de julio de 2026</p>
+    </div>
+    <div class="passes-grid">
+
+      <!-- DANCER PASS -->
+      <div class="pass-card fade-in">
+        <div class="pass-header">
+          <div class="pass-type">DANCER <span>PASS</span></div>
+          <div class="pass-preventa">
+            <div class="preventa-label">▶ Preventa 1 · Vigencia hasta 30 de Junio</div>
+            <div class="preventa-price"><sup>$</sup>2,200</div>
+            <div class="preventa-until">Preventa activa hasta el 30 de Junio</div>
+          </div>
+          <div class="final-price">Precio final: <strong>$2,800</strong></div>
+        </div>
+        <div class="pass-body">
+          <ul class="pass-features">
+            <li>Acceso a todos los Talleres</li>
+            <li>Acceso a los Sociales (Sáb + Dom)</li>
+            <li>3 días de festival completos</li>
+            <li>Artistas internacionales</li>
+            <li>Música en vivo en talleres seleccionados</li>
+          </ul>
+          <div class="pass-deposit">Aparta con <strong>$1,000</strong> — liquida antes del 15 de julio</div>
+          <a href="https://wa.me/5215559098750?text=Hola!%20Quiero%20adquirir%20un%20DANCER%20PASS%20para%20Az%C3%BAcarFest%202026" target="_blank" class="btn-buy">Comprar Dancer Pass</a>
+        </div>
+      </div>
+
+      <!-- FULL PASS -->
+      <div class="pass-card featured fade-in">
+        <div class="featured-badge">⭐ MÁS POPULAR</div>
+        <div class="pass-header">
+          <div class="pass-type">FULL <span>PASS</span></div>
+          <div class="pass-preventa">
+            <div class="preventa-label">▶ Preventa 1 · Vigencia hasta 30 de Junio</div>
+            <div class="preventa-price"><sup>$</sup>2,500</div>
+            <div class="preventa-until">Preventa activa hasta el 30 de Junio</div>
+          </div>
+          <div class="final-price">Precio final: <strong>$3,000</strong></div>
+        </div>
+        <div class="pass-body">
+          <ul class="pass-features">
+            <li>Todo lo incluido en Dancer Pass</li>
+            <li>Acceso completo a Talleres y Sociales</li>
+            <li>Prioridad de ingreso a sociales</li>
+            <li>Acceso a talleres avanzados</li>
+            <li>Artistas internacionales exclusivos</li>
+            <li>Música en vivo en talleres seleccionados</li>
+          </ul>
+          <div class="pass-deposit">Aparta con <strong>$1,000</strong> — liquida antes del 15 de julio</div>
+          <a href="https://wa.me/5215559098750?text=Hola!%20Quiero%20adquirir%20un%20FULL%20PASS%20para%20Az%C3%BAcarFest%202026" target="_blank" class="btn-buy gold">Comprar Full Pass</a>
+        </div>
+      </div>
+
+      <!-- SOCIAL ÚNICO -->
+      <div class="pass-card fade-in">
+        <div class="pass-header">
+          <div class="pass-type">SOCIAL <span>NOCHE</span></div>
+          <div class="pass-preventa">
+            <div class="preventa-label">▶ Por noche (Sáb o Dom)</div>
+            <div class="preventa-price"><sup>$</sup>250</div>
+            <div class="preventa-until">Día del evento: $350</div>
+          </div>
+        </div>
+        <div class="pass-body">
+          <ul class="pass-features">
+            <li>Acceso a una noche social</li>
+            <li>DJ's internacionales</li>
+            <li>Shows en vivo</li>
+            <li>Cupo limitado</li>
+          </ul>
+          <div class="pass-deposit">Disponible: Sábado (CSR STRM) y Domingo (Mambo Café)</div>
+          <a href="#sociales" class="btn-buy" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);">Ver Opciones de Social</a>
+        </div>
+      </div>
+
+    </div>
+    <p class="pass-note">
+      Para adquirir tus boletos: en nuestras sucursales · con tu profesor · con el director de tu academia.<br>
+      <strong>Informes:</strong> info@azucardancestudio.com · WhatsApp: 55 5909 8750
+    </p>
+  </div>
+</section>
+
+<!-- UBICACIONES -->
+<section id="ubicaciones">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-tag">★ Ciudad de México ★</p>
+      <h2 class="section-title">SEDES DEL <span>FESTIVAL</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="venues-grid">
+
+      <div class="venue-card fade-in">
+        <div class="venue-map">
+          <div class="venue-map-inner">
+            <div class="venue-map-icon">🎭</div>
+            <div class="venue-map-label">Sede principal</div>
+            <a href="https://maps.google.com/?q=Serapio+Rendón+118,+San+Rafael,+Cuauhtémoc,+06470+Ciudad+de+México,+CDMX" target="_blank">📍 Ver en Maps</a>
+          </div>
+        </div>
+        <div class="venue-info">
+          <div class="venue-name">CSR STRM</div>
+          <div class="venue-event">🗓️ Talleres · 31 de julio, 1 y 2 de agosto</div>
+          <div class="venue-address">Serapio Rendón 118<br>San Rafael, Cuauhtémoc, 06470 Ciudad de México, CDMX</div>
+          <div class="venue-time">🕘 Talleres: 10:00 / Social: 20:00</div>
+        </div>
+      </div>
+
+      <div class="venue-card fade-in">
+        <div class="venue-map" style="background: linear-gradient(135deg, #0a1a05, #050a00);">
+          <div class="venue-map-inner">
+            <div class="venue-map-icon">🕺</div>
+            <div class="venue-map-label">Sede Social Domingo</div>
+            <a href="https://maps.google.com/?q=Av.+de+los+Insurgentes+Sur+644,+Del+Valle+Centro,+CDMX" target="_blank">📍 Ver en Maps</a>
+          </div>
+        </div>
+        <div class="venue-info">
+          <div class="venue-name">Mambo Café Insurgentes</div>
+          <div class="venue-event">Social Domingo 2 de Agosto</div>
+          <div class="venue-address">Av. de los Insurgentes Sur 644<br>Col. Del Valle Centro, CDMX</div>
+          <div class="venue-time">🕕 18:00 hrs.</div>
+        </div>
+      </div>
+
+      <div class="venue-card fade-in">
+        <div class="venue-map" style="background: linear-gradient(135deg, #1a0a05, #0a0505);">
+          <div class="venue-map-inner">
+            <div class="venue-map-icon">💃</div>
+            <div class="venue-map-label">Talleres Domingo</div>
+            <a href="https://maps.google.com/?q=Ciudad+de+Mexico" target="_blank">📍 Ver en Maps</a>
+          </div>
+        </div>
+        <div class="venue-info">
+          <div class="venue-name">Sede Talleres Dom 2 Ago</div>
+          <div class="venue-event">Talleres Domingo 2 de Agosto</div>
+          <div class="venue-address">Confirmar dirección exacta con organización<br>CDMX</div>
+          <div class="venue-time">🕙 10:00 – 15:00 hrs.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-tag">★ Informes y Reservaciones ★</p>
+      <h2 class="section-title">CONTACTO Y <span>RESERVACIONES</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card fade-in">
+        <div class="contact-icon">📱</div>
+        <div class="contact-type">WhatsApp</div>
+        <div class="contact-value"><a href="https://wa.me/5215559098750" target="_blank">55 5909 8750</a></div>
+      </div>
+      <div class="contact-card fade-in">
+        <div class="contact-icon">📞</div>
+        <div class="contact-type">Teléfono</div>
+        <div class="contact-value"><a href="tel:+5215566077277">55 6607 7277</a></div>
+      </div>
+      <div class="contact-card fade-in">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-type">Email</div>
+        <div class="contact-value"><a href="mailto:info@azucardancestudio.com">info@azucardancestudio.com</a></div>
+      </div>
+      <div class="contact-card fade-in">
+        <div class="contact-icon">📸</div>
+        <div class="contact-type">Instagram</div>
+        <div class="contact-value"><a href="https://instagram.com/azucarfestmx" target="_blank">@AZUCARFESTMX</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <span>AZÚCAR</span><span>FEST</span><span>2026</span>
+  </div>
+  <p class="footer-tagline">31 Jul – 2 Ago · Ciudad de México · Timba & Casino</p>
+  <div class="footer-social">
+    <a href="https://instagram.com/azucarfestmx" target="_blank" class="social-btn" title="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <a href="https://wa.me/5215559098750" target="_blank" class="social-btn" title="WhatsApp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+  </div>
+  <p class="footer-copy">© 2026 AzúcarFest · Azúcar Dance Studio · info@azucardancestudio.com</p>
+</footer>
+
+<script>
+// ===== COUNTDOWN =====
+function updateCountdown() {
+  const target = new Date('2026-07-31T18:00:00-06:00').getTime();
+  const now = new Date().getTime();
+  const diff = target - now;
+  if (diff <= 0) {
+    document.getElementById('days').textContent = '¡HOY!';
+    document.getElementById('hours').textContent = '00';
+    document.getElementById('minutes').textContent = '00';
+    document.getElementById('seconds').textContent = '00';
+    return;
+  }
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const s = Math.floor((diff % (1000 * 60)) / 1000);
+  document.getElementById('days').textContent = String(d).padStart(2,'0');
+  do
